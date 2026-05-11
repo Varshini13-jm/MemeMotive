@@ -11,6 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 const API_KEY = process.env.OPENROUTER_API_KEY;
+console.log(API_KEY);
 
 app.post("/meme", async (req, res) => {
   try {
