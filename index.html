@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>MemeMotive</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS -->
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  />
+
+</head>
+
+<body>
+
+  <div class="app">
+
+
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 1 : INTRO SCREEN -->
+    <!-- ===================================================== -->
+
+    <section
+      id="introScreen"
+      class="screen active-screen"
+    >
+
+      <!-- BACKGROUND BLUR -->
+
+      <div class="blur blur-1"></div>
+
+      <div class="blur blur-2"></div>
+
+
+
+      <!-- CENTER CONTENT -->
+
+      <div class="intro-content">
+
+        <h1 class="app-title">
+          Meme<span>Motive</span>
+        </h1>
+
+        <p class="intro-tagline">
+          study hard, meme harder ✨
+        </p>
+
+        <button
+          id="enterAppBtn"
+          class="primary-btn"
+        >
+          Enter App
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 2 : DASHBOARD -->
+    <!-- ===================================================== -->
+
+    <section
+      id="dashboardScreen"
+      class="screen hidden-screen"
+    >
+
+      <!-- HEADER -->
+
+      <header class="dashboard-header">
+
+        <div>
+
+          <h1 class="dashboard-title">
+            MemeMotive
+          </h1>
+
+          <p class="dashboard-subtitle">
+            lock in era activated 🔥
+          </p>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="header-controls">
+
+          <!-- STREAK -->
+
+          <div class="streak-box">
+
+            🔥
+
+            <span id="streakNumber">
+              0
+            </span>
+
+          </div>
+
+
+
+          <!-- THEME TOGGLE -->
+
+          <button
+            id="themeToggleBtn"
+            class="icon-button"
+          >
+            🌙
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+
+
+      <!-- ===================================================== -->
+      <!-- TASK INPUT CARD -->
+      <!-- ===================================================== -->
+
+      <section class="card">
+
+        <h2 class="section-heading">
+          Add Study Task
+        </h2>
+
+        <div class="task-form">
+
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Complete 2 DSA problems..."
+          />
+
+          <button
+            id="addTaskBtn"
+            class="primary-btn"
+          >
+            Add
+          </button>
+
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- ===================================================== -->
+      <!-- TASK LIST -->
+      <!-- ===================================================== -->
+
+      <section class="card">
+
+        <h2 class="section-heading">
+          Today's Missions
+        </h2>
+
+        <!-- JS WILL RENDER TASKS HERE -->
+
+        <div
+          id="taskList"
+          class="task-list"
+        >
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- ===================================================== -->
+      <!-- FOCUS MODE BUTTON -->
+      <!-- ===================================================== -->
+
+      <button
+        id="focusModeBtn"
+        class="secondary-btn"
+      >
+        Focus Mode
+      </button>
+
+
+
+
+
+      <!-- ===================================================== -->
+      <!-- AI MEME CARD -->
+      <!-- ===================================================== -->
+
+      <section class="card vibe-card">
+
+        <h2 class="section-heading">
+          Today's Vibe Check
+        </h2>
+
+        <div class="meme-container">
+
+          <p id="memeText">
+            complete a task to unlock your meme ✨
+          </p>
+
+        </div>
+
+        <button
+          id="generateMemeBtn"
+          class="secondary-btn"
+        >
+          Generate New Vibe
+        </button>
+
+      </section>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 3 : FOCUS MODE -->
+    <!-- ===================================================== -->
+
+    <section
+      id="focusScreen"
+      class="screen hidden-screen"
+    >
+
+      <!-- TOP -->
+
+      <div class="focus-top">
+
+        <button
+          id="backBtn"
+          class="secondary-btn"
+        >
+          ← Back
+        </button>
+
+      </div>
+
+
+
+
+
+      <!-- FOCUS CONTENT -->
+
+      <div class="focus-content">
+
+        <h1 class="focus-title">
+          Focus Mode
+        </h1>
+
+        <p class="focus-subtitle">
+          calm mind. locked brain. 🌱
+        </p>
+
+
+
+
+
+        <!-- VISUAL ANIMATION -->
+
+        <div class="visual-box">
+
+          <div
+            id="plantVisual"
+            class="plant-visual"
+          >
+            🌱
+          </div>
+
+        </div>
+
+
+
+
+
+        <!-- TIMER SECTION -->
+
+        <div class="timer-section">
+
+          <!-- TIMER DISPLAY -->
+
+          <div
+            id="timerDisplay"
+            class="timer-display"
+          >
+            00:00:00
+          </div>
+
+
+
+          <!-- TOTAL STUDY -->
+
+          <p class="study-total">
+
+            today's study :
+
+            <span id="studyTotal">
+              00:00:00
+            </span>
+
+          </p>
+
+
+
+
+
+          <!-- TIMER BUTTONS -->
+
+          <div class="timer-buttons">
+
+            <button
+              id="startTimerBtn"
+              class="primary-btn"
+            >
+              Start
+            </button>
+
+            <button
+              id="pauseTimerBtn"
+              class="secondary-btn"
+            >
+              Pause
+            </button>
+
+            <button
+              id="resetTimerBtn"
+              class="danger-btn"
+            >
+              Reset
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+
+
+
+  <!-- JS -->
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,466 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0d0d14;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* =========================================================
+   SCREENS
+========================================================= */
+
+.screen{
+  min-height:100vh;
+  padding:25px;
+}
+
+.hidden-screen{
+  display:none;
+}
+
+.active-screen{
+  display:flex;
+}
+
+/* =========================================================
+   INTRO SCREEN
+========================================================= */
+
+#introScreen{
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top left,
+    rgba(139,92,246,0.25),
+    transparent 30%),
+
+    radial-gradient(circle at bottom right,
+    rgba(236,72,153,0.2),
+    transparent 30%),
+
+    #0d0d14;
+}
+
+.blur{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+}
+
+.blur-1{
+  width:250px;
+  height:250px;
+  background:#8b5cf6;
+  top:-80px;
+  left:-80px;
+}
+
+.blur-2{
+  width:250px;
+  height:250px;
+  background:#ec4899;
+  bottom:-80px;
+  right:-80px;
+}
+
+.intro-content{
+  z-index:2;
+  text-align:center;
+}
+
+.app-title{
+  font-size:5rem;
+  font-weight:800;
+}
+
+.app-title span{
+  background:linear-gradient(
+    135deg,
+    #8b5cf6,
+    #ec4899
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.intro-tagline{
+  margin-top:15px;
+  color:#9ca3af;
+  margin-bottom:40px;
+  font-size:1.1rem;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.primary-btn,
+.secondary-btn,
+.danger-btn,
+.icon-button{
+  border:none;
+  cursor:pointer;
+  transition:0.25s;
+  font-family:'Inter',sans-serif;
+}
+
+.primary-btn{
+  background:linear-gradient(
+    135deg,
+    #8b5cf6,
+    #c084fc
+  );
+
+  color:white;
+  padding:14px 22px;
+  border-radius:16px;
+  font-weight:700;
+}
+
+.primary-btn:hover{
+  transform:translateY(-2px);
+}
+
+.secondary-btn{
+  background:rgba(255,255,255,0.06);
+  color:white;
+  border:1px solid rgba(255,255,255,0.08);
+  padding:14px 22px;
+  border-radius:16px;
+}
+
+.danger-btn{
+  background:#ff6b81;
+  color:white;
+  padding:14px 22px;
+  border-radius:16px;
+}
+
+.icon-button{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  font-size:1rem;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+#dashboardScreen{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.dashboard-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.dashboard-title{
+  font-size:2rem;
+  font-weight:800;
+}
+
+.dashboard-subtitle{
+  color:#9ca3af;
+  margin-top:6px;
+}
+
+.header-controls{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.streak-box{
+  background:rgba(255,255,255,0.06);
+  padding:12px 18px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:25px;
+  border-radius:26px;
+  backdrop-filter:blur(14px);
+}
+
+.section-heading{
+  margin-bottom:18px;
+  color:#9ca3af;
+  font-size:0.9rem;
+  text-transform:uppercase;
+}
+
+/* =========================================================
+   TASK FORM
+========================================================= */
+
+.task-form{
+  display:flex;
+  gap:12px;
+}
+
+#taskInput{
+  flex:1;
+  padding:16px;
+  border:none;
+  outline:none;
+  border-radius:16px;
+  background:rgba(255,255,255,0.06);
+  color:white;
+  font-size:1rem;
+}
+
+#taskInput::placeholder{
+  color:#9ca3af;
+}
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+.task-list{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.task-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.task-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.task-check{
+  width:20px;
+  height:20px;
+}
+
+.task-buttons{
+  display:flex;
+  gap:10px;
+}
+
+.task-card.completed{
+  opacity:0.7;
+  border:1px solid rgba(34,197,94,0.4);
+}
+
+.task-card.completed .task-text{
+  color:#86efac;
+}
+
+.empty-text{
+  text-align:center;
+  color:#9ca3af;
+}
+
+/* =========================================================
+   MEME
+========================================================= */
+
+.vibe-card{
+  text-align:center;
+}
+
+.meme-container{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:20px;
+}
+
+#memeText{
+  font-size:1.05rem;
+  line-height:1.7;
+}
+
+/* =========================================================
+   FOCUS MODE
+========================================================= */
+
+#focusScreen{
+  display:flex;
+  flex-direction:column;
+}
+
+.focus-content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.focus-title{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.focus-subtitle{
+  color:#9ca3af;
+  margin-bottom:40px;
+}
+
+.visual-box{
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(139,92,246,0.25),
+    transparent
+  );
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:40px;
+}
+
+.plant-visual{
+  font-size:4rem;
+  animation:floatPlant 3s infinite ease-in-out;
+}
+
+@keyframes floatPlant{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+.timer-section{
+  text-align:center;
+}
+
+.timer-display{
+  font-size:4rem;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.study-total{
+  color:#9ca3af;
+  margin-bottom:25px;
+}
+
+.timer-buttons{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+}
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+body.light-mode{
+  background:#f5f7fb;
+  color:#111827;
+}
+
+body.light-mode .card,
+body.light-mode .task-card,
+body.light-mode .meme-container,
+body.light-mode .streak-box{
+  background:white;
+  color:#111827;
+}
+
+body.light-mode #taskInput{
+  background:#f3f4f6;
+  color:black;
+}
+
+body.light-mode .secondary-btn{
+  color:black;
+}
+
+body.light-mode .icon-button{
+  color:black;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+  .dashboard-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  .task-form{
+    flex-direction:column;
+  }
+
+  .timer-buttons{
+    flex-direction:column;
+    width:100%;
+  }
+
+  .timer-buttons button{
+    width:100%;
+  }
+
+  .app-title{
+    font-size:3rem;
+  }
+
+  .focus-title{
+    font-size:2rem;
+  }
+
+}
