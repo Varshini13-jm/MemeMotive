@@ -882,19 +882,16 @@ async function generateAIMeme(){
 
 
 
-  const timeTakenMinutes =
-    Math.floor(
+  const completedTime =
+  latestCompletedTask.completedAt || Date.now();
 
-      (
-        latestCompletedTask.completedAt
-        -
-        latestCompletedTask.createdAt
-      )
+const createdTime =
+  latestCompletedTask.createdAt || Date.now();
 
-      / 1000 / 60
-
-    );
-
+const timeTakenMinutes =
+  Math.floor(
+    (completedTime - createdTime) / 1000 / 60
+  );
 
 
   const totalPostpones =
