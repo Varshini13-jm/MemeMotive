@@ -942,15 +942,24 @@ Do not use quotes.
 
 
 
-   const response = await fetch("https://mememotive.onrender.com", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    prompt: prompt,
-  }),
-});
+  const response = await fetch(
+  "https://mememotive.onrender.com/meme",
+  {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify({
+      prompt: prompt,
+    }),
+  }
+);
+
+if (!response.ok) {
+  throw new Error("API request failed");
+}
 
 const data = await response.json();
 
